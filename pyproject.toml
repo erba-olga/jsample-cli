@@ -1,0 +1,16 @@
+[project]
+name = "jsample-cli"
+version = "0.1.0"
+description = "Seeded JSONL sampling, splitting, and label balance reporting"
+requires-python = ">=3.10"
+authors = [{ name = "Lukas B." }]
+
+[project.scripts]
+jsample = "jsample.cli:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["jsample"]
