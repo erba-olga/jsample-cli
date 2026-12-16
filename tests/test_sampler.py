@@ -1,5 +1,6 @@
 import tempfile
 import unittest
+from collections import Counter
 from pathlib import Path
 
 from jsample.sampler import (
@@ -97,6 +98,10 @@ class BalanceTest(unittest.TestCase):
         lines = format_balance(counts, missing, 3)
         self.assertEqual(lines[0].split()[0], "b")
         self.assertEqual(lines[-1], "missing label: 0")
+
+    def test_empty_counts_only_reports_missing(self):
+        lines = format_balance(Counter(), 2, 2)
+        self.assertEqual(lines, ["missing label: 2"])
 
 
 if __name__ == "__main__":
